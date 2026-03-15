@@ -4,14 +4,6 @@ import { FaWhatsapp, FaEnvelope, FaLinkedin, FaGithub } from 'react-icons/fa'
 
 const contactLinks = [
   {
-    icon: FaWhatsapp,
-    label: 'WhatsApp',
-    value: '+6289662287735',
-    href: 'https://wa.me/6289662287735?text=Hello%2C%20Petra!',
-    color: 'hover:text-green-400',
-    iconColor: 'text-green-400'
-  },
-  {
     icon: FaEnvelope,
     label: 'Email',
     value: 'petra.michael@outlook.com',
@@ -27,14 +19,6 @@ const contactLinks = [
     color: 'hover:text-blue-500',
     iconColor: 'text-blue-500'
   },
-  {
-    icon: FaGithub,
-    label: 'GitHub',
-    value: '@aimatochysia',
-    href: 'https://github.com/aimatochysia',
-    color: 'hover:text-gray-300',
-    iconColor: 'text-gray-300'
-  }
 ]
 
 const Contact = () => {
