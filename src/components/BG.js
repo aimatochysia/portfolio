@@ -2,7 +2,8 @@ import React, { useRef, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const SPEED_SCALE = 50;
-const NUM_ASTEROIDS = 200;  
+const NUM_ASTEROIDS = 200;
+const SUN_BASE_RADIUS = 20;
 
 function BG({ onLoadingComplete }) {
   const canvasRef = useRef(null);
@@ -48,6 +49,15 @@ function BG({ onLoadingComplete }) {
       { radius: 9, distance: 450, speed: 0.004 * SPEED_SCALE, color: '#4169e1' },
     ];
 
+    const maxOrbitRadius = Math.max(...planets.map(p => p.distance));
+    const padding = 40;
+
+    function getScale(w, h) {
+      return Math.min(w, h) / (2 * (maxOrbitRadius + padding));
+    }
+
+    let scale = getScale(width, height);
+
     const asteroidBelt = [];
     for (let i = 0; i < NUM_ASTEROIDS; i++) {
       const distance = 180 + Math.random() * 10;  
@@ -86,7 +96,9 @@ function BG({ onLoadingComplete }) {
       
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.scale(newDpr, newDpr);
-      
+
+      scale = getScale(width, height);
+
       stars = stars.map(star => ({
         ...star,
         x: Math.random() * width,
@@ -108,12 +120,12 @@ function BG({ onLoadingComplete }) {
       });
 
       ctx.beginPath();
-      ctx.arc(width / 2, height / 2, 20, 0, Math.PI * 2);
+      ctx.arc(width / 2, height / 2, Math.max(SUN_BASE_RADIUS * scale, 8), 0, Math.PI * 2);
       ctx.fillStyle = '#ffdd57';
       ctx.fill();
 
       planets.forEach((planet, index) => {
-        const orbitRadius = planet.distance;
+        const orbitRadius = planet.distance * scale;
         const startAngle = planetAngles[index];
         const planetX = width / 2 + Math.cos(startAngle + angle * planet.speed) * orbitRadius;
         const planetY = height / 2 + Math.sin(startAngle + angle * planet.speed) * orbitRadius;
@@ -127,17 +139,17 @@ function BG({ onLoadingComplete }) {
         ctx.setLineDash([]);
 
         ctx.beginPath();
-        ctx.arc(planetX, planetY, planet.radius, 0, Math.PI * 2);
+        ctx.arc(planetX, planetY, Math.max(planet.radius * scale, 2), 0, Math.PI * 2);
         ctx.fillStyle = planet.color;
         ctx.fill();
       });
 
       asteroidBelt.forEach(asteroid => {
-        const x = width / 2 + Math.cos(asteroid.angle + angle * asteroid.speed) * asteroid.distance;
-        const y = height / 2 + Math.sin(asteroid.angle + angle * asteroid.speed) * asteroid.distance;
+        const x = width / 2 + Math.cos(asteroid.angle + angle * asteroid.speed) * asteroid.distance * scale;
+        const y = height / 2 + Math.sin(asteroid.angle + angle * asteroid.speed) * asteroid.distance * scale;
 
         ctx.beginPath();
-        ctx.arc(x, y, asteroid.radius, 0, Math.PI * 2);
+        ctx.arc(x, y, Math.max(asteroid.radius * scale, 0.5), 0, Math.PI * 2);
         ctx.fillStyle = asteroid.color;
         ctx.fill();
       });
@@ -163,6 +175,8 @@ function BG({ onLoadingComplete }) {
           position: 'fixed',
           top: 0,
           left: 0,
+          width: '100vw',
+          height: '100vh',
           zIndex: -1,
         }}
       />
