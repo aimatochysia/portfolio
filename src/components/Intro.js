@@ -22,17 +22,7 @@ const Intro = () => {
           Petra Michael
         </h1>
         <p className='text-lg md:text-xl text-gray-200 leading-relaxed'>
-          I'm a Computer Science student at BINUS University in Bandung,
-          Indonesia, currently interning at IDEMIA as a Software Development
-          Engineering Intern.
-        </p>
-        <p className='text-base md:text-lg text-gray-300 mt-4 leading-relaxed'>
-          At IDEMIA, I focus on writing and executing test cases, particularly
-          involving FIDO2 authentication protocols and APDU command sets. My
-          interests span across Deep Learning, Software Engineering, Automation
-          Testing, Data Science, and Full-Stack Development. I'm passionate
-          about building secure, scalable, and efficient systems that bridge the
-          gap between theory and real-world application.
+          Passionate software developer and researcher from Indonesia with experience in building cross-platform applications and secure, data-driven solutions. Having experience in full-stack development using Flutter, Python, and JavaScript/React, as well as embedded and smart card systems leveraging APDU communication and JavaCard technologies. Able to implement post-quantum cryptography and adhering to security and compliance standards under NDA. Committed to delivering high-performance software with robust security practices, following industry and proprietary standards in confidential environments.
         </p>
       </div>
     </motion.div>

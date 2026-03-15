@@ -5,7 +5,7 @@ const githubProjects = [
   {
     title: 'Q-SafeVault',
     description:
-      'Post-quantum zero-trust, self-hostable password manager backed by TPM (if supported) and HSM (enterprise). Uses only FIPS/NIST recommended algorithms. Cross-platform: Linux, macOS, iOS, Android, Windows.',
+      'Post-quantum zero-trust, self-hostable password manager backed by TPM and HSM (if supported). Uses NIST approved/ reccomended algorithms. Cross-platform: Linux, macOS, iOS, Android, and Windows.',
     link: 'https://github.com/aimatochysia/qsafevault'
   },
   {
@@ -23,9 +23,8 @@ const githubProjects = [
   {
     title: 'Wallpaper Engine Coding Wallpaper',
     description:
-      "Wallpaper engine's wallpaper with coding background, available with several language selections. With this daily live subscribers gain below:",
-    link: 'https://github.com/aimatochysia/Wallpaper-Engine-Code-Clock',
-    graph: true
+      "Wallpaper engine's wallpaper with coding background, available with several language selections. Currently having 25000+ subscriber on Steam workshop.",
+    link: 'https://github.com/aimatochysia/Wallpaper-Engine-Code-Clock'
   },
   {
     title: 'Pinoted',

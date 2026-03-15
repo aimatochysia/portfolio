@@ -4,10 +4,9 @@ import { FaCode, FaCube, FaLeaf, FaTools, FaChartLine } from 'react-icons/fa'
 
 const hobbies = [
   { name: 'Coding', icon: FaCode, color: 'from-blue-500 to-cyan-400' },
-  { name: '3D Illustrating', icon: FaCube, color: 'from-orange-500 to-yellow-400' },
-  { name: 'Managing Terrarium', icon: FaLeaf, color: 'from-green-500 to-emerald-400' },
-  { name: 'Leather Crafting', icon: FaTools, color: 'from-amber-700 to-orange-500' },
-  { name: 'Stock Market Analysis', icon: FaChartLine, color: 'from-purple-500 to-pink-400' }
+  { name: '3D Illustration', icon: FaCube, color: 'from-orange-500 to-yellow-400' },
+  { name: 'Stock Market Analysis', icon: FaChartLine, color: 'from-purple-500 to-pink-400' },
+  { name: 'Managing Terrarium', icon: FaLeaf, color: 'from-green-500 to-emerald-400' }
 ]
 
 const Hobbies = () => {
