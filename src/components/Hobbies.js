@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { FaCode, FaCube, FaLeaf, FaTools, FaChartLine } from 'react-icons/fa'
+import { FaCode, FaCube, FaLeaf, FaChartLine } from 'react-icons/fa'
 
 const hobbies = [
   { name: 'Coding', icon: FaCode, color: 'from-blue-500 to-cyan-400' },

@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { FaWhatsapp, FaEnvelope, FaLinkedin, FaGithub } from 'react-icons/fa'
+import { FaEnvelope, FaLinkedin } from 'react-icons/fa'
 
 const contactLinks = [
   {
